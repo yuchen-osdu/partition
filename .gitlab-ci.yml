@@ -1,5 +1,6 @@
 variables:
   CORE_BUILD_SUBDIR: partition-core
+  SONAR_QUALITY_GATE: "required"
 
   # Full Docker Hub tag after "maven:" — flip to ...-temurin-25 for Java 25 compile/test.
   # Keep in sync with SERVICE_JAVA_VERSION (plugin-download jobs).
@@ -11,15 +12,6 @@ variables:
 
   CIMPL_OPENAPI_CONFIG_ROUTE: /api/partition/v1/api-docs/swagger-config
   SCHEMATHESIS_OPENAPI_YAML_ROUTE: /api/partition/v1/api-docs.yaml
-
-# The shared coverage job runs partition-core and partition-core-plus in separate Maven
-# invocations and starts before compile-and-unit-test has published anything. Install the
-# reactor first so partition-core-plus resolves the in-repo partition-core and its compiled
-# classes are available to the SonarCloud job that consumes the coverage artifacts.
-core_code_coverage:
-  before_script:
-    - !reference [.maven, before_script]
-    - $MAVEN -pl partition-core,partition-core-plus -am install -DskipTests=true
 
 include:
   - project: "osdu/platform/ci-cd-pipelines"
