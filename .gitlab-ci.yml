@@ -93,4 +93,3 @@ download_plugins:
   rules:
     - if: "$PROTECTED == '1'"
       when: on_success
-
