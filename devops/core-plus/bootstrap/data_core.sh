@@ -143,27 +143,27 @@ core_partition_data() {
       "sensitive": true,
       "value": "RABBITMQ_ADMIN_PASSWORD"
     },
-    "elasticsearch.8.host": {
+    "elasticsearch.9.host": {
       "sensitive": true,
       "value": "ELASTIC_HOST${PARTITION_SUFFIX}"
     },
-    "elasticsearch.8.port": {
+    "elasticsearch.9.port": {
       "sensitive": true,
       "value": "ELASTIC_PORT${PARTITION_SUFFIX}"
     },
-    "elasticsearch.8.user": {
+    "elasticsearch.9.user": {
       "sensitive": true,
       "value": "ELASTIC_USER${PARTITION_SUFFIX}"
     },
-    "elasticsearch.8.password": {
+    "elasticsearch.9.password": {
       "sensitive": true,
       "value": "ELASTIC_PASS${PARTITION_SUFFIX}"
     },
-    "elasticsearch.8.https": {
+    "elasticsearch.9.https": {
       "sensitive": false,
       "value": "${ELASTIC_HTTPS}"
     },
-    "elasticsearch.8.tls": {
+    "elasticsearch.9.tls": {
       "sensitive": false,
       "value": "${ELASTIC_HTTPS}"
     },
